@@ -1,0 +1,6 @@
+||spclient.wg.spotify.com/ad-logic/$xhr
+||spclient.wg.spotify.com/ad-logic/start$xhr
+||spclient.wg.spotify.com/ad-logic/stop$xhr
+||spclient.wg.spotify.com/ads/$xhr
+||spclient.wg.spotify.com/gabo-receiver-service/$xhr
+||adeventtracker.spotify.com/$xhr
