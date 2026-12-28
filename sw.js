@@ -1,4 +1,4 @@
-const CACHE = 'spotify-lite-shell-v1';
+const CACHE = 'spotify-lite-shell-v2';
 const FILES = [
   './',
   './index.html',
@@ -45,5 +45,4 @@ self.addEventListener('fetch', event => {
       })
     );
   }
-  // open.spotify.com / *.scdn.co requests pass through untouched.
 });
