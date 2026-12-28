@@ -32,6 +32,7 @@ html, body {
   overflow-x: hidden;
 }
 
+/* Header */
 .top {
   display: flex;
   justify-content: space-between;
@@ -51,6 +52,7 @@ html, body {
   white-space: nowrap;
 }
 
+/* Hero */
 .hero { display: flex; flex-direction: column; gap: 10px; }
 .eyebrow { color: var(--muted); font-size: 12px; letter-spacing: 2px; margin: 0; }
 .hero h1 { font-size: 26px; margin: 0; line-height: 1.3; }
@@ -81,6 +83,7 @@ html, body {
   flex-shrink: 0;
 }
 
+/* Quick tiles */
 .quick {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -125,7 +128,7 @@ html, body {
 .tile small { color: var(--muted); font-size: 12px; }
 .tile .arrow { margin-left: auto; color: var(--muted); font-size: 14px; flex-shrink: 0; }
 
-/* Setup */
+/* Setup / Filter / Album sections */
 .setup {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -134,6 +137,15 @@ html, body {
 }
 .setup-title { font-size: 15px; margin: 0 0 8px 0; }
 .setup-sub { color: var(--muted); font-size: 13px; margin: 0 0 12px 0; line-height: 1.5; }
+.setup-sub code, .note code, .tip code {
+  background: var(--surface-2);
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--text);
+}
+
+/* Steps (kept in case needed) */
 .steps {
   margin: 0 0 12px 0;
   padding-left: 20px;
@@ -141,15 +153,9 @@ html, body {
   font-size: 13px;
   line-height: 1.8;
 }
-.steps code {
-  background: var(--surface-2);
-  padding: 1px 6px;
-  border-radius: 6px;
-  font-size: 12px;
-  color: var(--text);
-}
 .steps b { color: var(--text); }
 
+/* Filter box */
 .filter-box {
   background: #0a0a0a;
   border: 1px solid var(--border);
@@ -187,6 +193,60 @@ html, body {
 }
 .note b { color: var(--text); }
 
+/* Album Sequential Player */
+.album-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.album-form input {
+  width: 100%;
+  background: #0a0a0a;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+}
+.album-form input:focus { border-color: var(--spotify); }
+.album-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.primary-btn, .secondary-btn {
+  border: none;
+  border-radius: 10px;
+  padding: 11px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.primary-btn {
+  background: var(--spotify);
+  color: #000;
+}
+.secondary-btn {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.shuffle-guide {
+  margin-top: 14px;
+  background: #0a0a0a;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.shuffle-guide b { color: var(--text); display: block; margin-bottom: 6px; }
+.shuffle-guide ul { margin: 6px 0 0 0; padding-left: 20px; }
+
 /* Tip */
 .tip {
   display: flex;
@@ -199,14 +259,8 @@ html, body {
 .tip-mark { font-size: 22px; flex-shrink: 0; }
 .tip b { font-size: 14px; }
 .tip p { margin: 6px 0 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
-.tip code {
-  background: var(--surface-2);
-  padding: 1px 6px;
-  border-radius: 6px;
-  font-size: 12px;
-  color: var(--text);
-}
 
+/* Footer */
 footer {
   display: flex;
   justify-content: space-between;
@@ -230,4 +284,5 @@ footer {
 @media (max-width: 380px) {
   .quick { grid-template-columns: 1fr; }
   .hero h1 { font-size: 22px; }
+  .album-btns { grid-template-columns: 1fr; }
 }
