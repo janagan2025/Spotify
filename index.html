@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ta">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="Lightweight Spotify launcher PWA for Brave on Android. Opens open.spotify.com with Brave Shields guide for ad blocking.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Spotify Lite</title>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="brand"><span class="logo" aria-hidden="true">♫</span><span>Spotify <b>Lite</b></span></div>
+      <span class="tag">BRAVE EDITION</span>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">YOUR MUSIC SPACE</p>
+      <h1>இசையைக் கேட்கலாம்</h1>
+      <p class="sub">Spotify Web Player-ஐ Brave Shields உடன் திறக்கும் lightweight PWA. Ads block செய்ய Brave-க்கு ஏற்றது.</p>
+
+      <form id="searchForm" class="search" action="https://open.spotify.com/search" method="get">
+        <input id="searchInput" name="q" type="search"
+               placeholder="Spotify-இல் தேடுங்கள்..." autocomplete="off"
+               aria-label="Spotify-இல் தேடு">
+        <button type="submit" aria-label="தேடு">⌕</button>
+      </form>
+    </section>
+
+    <section class="quick">
+      <a class="tile primary" href="https://open.spotify.com/" target="_self">
+        <span class="tile-icon" aria-hidden="true">♫</span>
+        <span><b>Spotify</b><small>Web Player</small></span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="tile" href="https://open.spotify.com/search" target="_self">
+        <span class="tile-icon" aria-hidden="true">⌕</span>
+        <span><b>Search</b><small>பாடல்கள் தேடு</small></span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="tile" href="https://open.spotify.com/collection/tracks" target="_self">
+        <span class="tile-icon" aria-hidden="true">♥</span>
+        <span><b>Liked Songs</b><small>பிடித்த பாடல்கள்</small></span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="tile" href="https://open.spotify.com/collection/playlists" target="_self">
+        <span class="tile-icon" aria-hidden="true">▤</span>
+        <span><b>Playlists</b><small>உங்கள் பட்டியல்</small></span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+    </section>
+
+    <section class="setup">
+      <h2 class="setup-title">🛡️ Brave Shields Setup — Ads Block</h2>
+      <p class="setup-sub">Spotify ads block செய்ய Brave-இல் இந்த 4 படிகளைச் செய்யவும்:</p>
+      <ol class="steps">
+        <li>Brave-இல் <code>open.spotify.com</code> திறக்கவும்</li>
+        <li>Address bar-இல் 🦁 <b>Shields</b> icon → <b>Aggressive</b> mode</li>
+        <li><b>Settings → Brave Shields &amp; privacy → Content Filtering</b> → <b>Add custom filter list</b></li>
+        <li>கீழே உள்ள filter rules-ஐ <b>Copy</b> செய்து paste → Save</li>
+      </ol>
+
+      <div class="filter-box">
+<pre id="filterText">||spclient.wg.spotify.com/ad-logic/$xhr
+||spclient.wg.spotify.com/ad-logic/start$xhr
+||spclient.wg.spotify.com/ad-logic/stop$xhr
+||spclient.wg.spotify.com/ads/$xhr
+||spclient.wg.spotify.com/gabo-receiver-service/$xhr
+||adeventtracker.spotify.com/$xhr</pre>
+        <button id="copyFilter" class="copy-btn" type="button">Copy Filter Rules</button>
+      </div>
+
+      <p class="note">⚠️ இது Spotify web player-இன் ads-ஐ <b>பெரும்பாலும்</b> block செய்யும். Music stream (scdn.co) பாதிக்கப்படாது. ஆனால் Free account-இல் 100% ad-free உறுதி இல்லை; <b>Spotify Premium</b> மட்டுமே முழுமையானது.</p>
+    </section>
+
+    <section class="tip">
+      <div class="tip-mark" aria-hidden="true">ℹ️</div>
+      <div>
+        <b>எப்படி வேலை செய்கிறது?</b>
+        <p>Brave Shields custom filter rules Spotify-இன் <code>ad-logic</code> endpoints-ஐ block செய்யும். அதனால் player ads-ஐ load செய்யாது, music play ஆகும். Spotify எப்போதாவது endpoints-ஐ மாற்றினால் filter rules update தேவைப்படலாம்.</p>
+      </div>
+    </section>
+
+    <footer>
+      <span>Independent launcher — official Spotify app அல்ல.</span>
+      <button id="installBtn" class="install" type="button" hidden>Install App</button>
+    </footer>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>
