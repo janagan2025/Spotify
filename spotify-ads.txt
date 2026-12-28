@@ -1,45 +1,35 @@
-! Title: Spotify Ads Blocklist — Queue Safe
-! Description: Blocks Spotify ad endpoints while preserving album queue and music playback.
-! Version: 2.0
-! Last modified: 2026-12-28
+! Title: Spotify Ads Blocklist — Playback Safe (v3.0)
+! Description: Blocks only tracking/analytics that never affect Spotify Web Player playback timeline. Audio ad-logic is NOT blocked to prevent song truncation/skipping.
+! Version: 3.0
+! Last modified: 2026-12-29
 ! Expires: 7 days
-! Homepage: https://github.com/nagan2025/spotify-lite
+! Homepage: https://github.com/janagan2025/Spotify
 ! License: MIT
 
 ! ============================================================
-! 1. AD LOGIC — skip audio ads
-! ============================================================
-||spclient.wg.spotify.com/ad-logic/$xhr
-||spclient.wg.spotify.com/ad-logic/start$xhr
-||spclient.wg.spotify.com/ad-logic/stop$xhr
-||spclient.wg.spotify.com/ad-logic/v2/$xhr
-
-! ============================================================
-! 2. AD DELIVERY
-! ============================================================
-||spclient.wg.spotify.com/ads/$xhr
-||spclient.wg.spotify.com/ads/v2/$xhr
-||spclient.wg.spotify.com/adservice/$xhr
-
-! ============================================================
-! 3. AD EVENT TRACKING
+! ACTIVE — SAFE TO BLOCK (tracking only, no playback impact)
 ! ============================================================
 ||adeventtracker.spotify.com^$xhr
 ||adeventtracker.spotify.com^
 
-! ============================================================
-! 4. GOOGLE AD NETWORKS (inside Spotify Web Player)
-! ============================================================
-||pubads.g.doubleclick.net^
-||securepubads.g.doubleclick.net^
-||googleads.g.doubleclick.net^
+! Display banners only (not audio ad timeline)
 ||googlesyndication.com^
-||googleadservices.com^
 
 ! ============================================================
-! 5. TRACKING / ANALYTICS
+! COMMENTED OUT — THESE CAUSED SONG TRUNCATION / SKIPPING
 ! ============================================================
-||spclient.wg.spotify.com/event-service/$xhr
+! ||spclient.wg.spotify.com/ad-logic/$xhr
+! ||spclient.wg.spotify.com/ad-logic/start$xhr
+! ||spclient.wg.spotify.com/ad-logic/stop$xhr
+! ||spclient.wg.spotify.com/ad-logic/v2/$xhr
+! ||spclient.wg.spotify.com/ads/$xhr
+! ||spclient.wg.spotify.com/ads/v2/$xhr
+! ||spclient.wg.spotify.com/adservice/$xhr
+! ||spclient.wg.spotify.com/event-service/$xhr
+! ||pubads.g.doubleclick.net^
+! ||securepubads.g.doubleclick.net^
+! ||googleads.g.doubleclick.net^
+! ||googleadservices.com^
 
 ! ============================================================
 ! DO NOT BLOCK — breaks playback or album queue
