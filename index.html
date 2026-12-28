@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#101010">
-  <meta name="description" content="Lightweight Spotify launcher PWA for Brave on Android. Opens open.spotify.com with Brave Shields guide for ad blocking.">
+  <meta name="description" content="Spotify Lite PWA for Brave on Android with Album Sequential Play and Queue-Safe ad blocking.">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
@@ -21,7 +21,7 @@
     <section class="hero">
       <p class="eyebrow">YOUR MUSIC SPACE</p>
       <h1>இசையைக் கேட்கலாம்</h1>
-      <p class="sub">Spotify Web Player-ஐ Brave Shields உடன் திறக்கும் lightweight PWA. Ads block செய்ய Brave-க்கு ஏற்றது.</p>
+      <p class="sub">Album-ஐ வரிசையாக (Sequential) play செய்ய Queue-Safe Filter Rules உடன் கூடிய PWA.</p>
 
       <form id="searchForm" class="search" action="https://open.spotify.com/search" method="get">
         <input id="searchInput" name="q" type="search"
@@ -31,6 +31,7 @@
       </form>
     </section>
 
+    <!-- Quick tiles -->
     <section class="quick">
       <a class="tile primary" href="https://open.spotify.com/" target="_self">
         <span class="tile-icon" aria-hidden="true">♫</span>
@@ -39,7 +40,7 @@
       </a>
       <a class="tile" href="https://open.spotify.com/search" target="_self">
         <span class="tile-icon" aria-hidden="true">⌕</span>
-        <span><b>Search</b><small>பாடல்கள் தேடு</small></span>
+        <span><b>Search</b><small>பாடல்கள் / Album</small></span>
         <span class="arrow" aria-hidden="true">↗</span>
       </a>
       <a class="tile" href="https://open.spotify.com/collection/tracks" target="_self">
@@ -54,34 +55,55 @@
       </a>
     </section>
 
+    <!-- Album Sequential Player -->
     <section class="setup">
-      <h2 class="setup-title">🛡️ Brave Shields Setup — Ads Block</h2>
-      <p class="setup-sub">Spotify ads block செய்ய Brave-இல் இந்த 4 படிகளைச் செய்யவும்:</p>
-      <ol class="steps">
-        <li>Brave-இல் <code>open.spotify.com</code> திறக்கவும்</li>
-        <li>Address bar-இல் 🦁 <b>Shields</b> icon → <b>Aggressive</b> mode</li>
-        <li><b>Settings → Brave Shields &amp; privacy → Content Filtering</b> → <b>Add custom filter list</b></li>
-        <li>கீழே உள்ள filter rules-ஐ <b>Copy</b> செய்து paste → Save</li>
-      </ol>
+      <h2 class="setup-title">🎵 Album Sequential Play (Smart Shuffle Fix)</h2>
+      <p class="setup-sub">Album link-ஐ paste செய்து வரிசையாக play செய்யவும். Album context-ஐ தவறாமல் பயன்படுத்த இது உதவும்.</p>
+
+      <div class="album-form">
+        <input id="albumInput" type="url"
+               placeholder="https://open.spotify.com/album/..."
+               autocomplete="off" aria-label="Spotify Album URL">
+        <div class="album-btns">
+          <button id="openAlbum" type="button" class="primary-btn">Open Album (Web)</button>
+          <button id="openEmbed" type="button" class="secondary-btn">Open Embed (No Shuffle)</button>
+        </div>
+      </div>
+      <p class="note" id="albumStatus"></p>
+
+      <div class="shuffle-guide">
+        <b>Smart Shuffle / Autoplay OFF செய்ய (Web Player-இல் ஒருமுறை):</b>
+        <ul>
+          <li>Player bar-இல் <b>Shuffle (🔀 / Sparkle)</b> icon-ஐ OFF செய்யவும்</li>
+          <li>Repeat icon-ஐ OFF செய்யவும்</li>
+          <li>Mobile Spotify app → Settings → Playback → <b>Autoplay OFF</b></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Queue-safe Filter Rules -->
+    <section class="setup">
+      <h2 class="setup-title">🛡️ Queue-Safe Brave Filter Rules</h2>
+      <p class="setup-sub">முந்தைய list-இல் இருந்த <code>gabo-receiver-service</code>-ஐ நீக்கியுள்ளோம். அது queue-ஐ உடைத்து வேறொரு பாடல் play ஆக வைத்தது.</p>
 
       <div class="filter-box">
-<pre id="filterText">||spclient.wg.spotify.com/ad-logic/$xhr
+<pre id="filterText">||spclient.wg.spotify.com/ads/$xhr
 ||spclient.wg.spotify.com/ad-logic/start$xhr
 ||spclient.wg.spotify.com/ad-logic/stop$xhr
-||spclient.wg.spotify.com/ads/$xhr
-||spclient.wg.spotify.com/gabo-receiver-service/$xhr
 ||adeventtracker.spotify.com/$xhr</pre>
-        <button id="copyFilter" class="copy-btn" type="button">Copy Filter Rules</button>
+        <button id="copyFilter" class="copy-btn" type="button">Copy Queue-Safe Rules</button>
       </div>
 
-      <p class="note">⚠️ இது Spotify web player-இன் ads-ஐ <b>பெரும்பாலும்</b> block செய்யும். Music stream (scdn.co) பாதிக்கப்படாது. ஆனால் Free account-இல் 100% ad-free உறுதி இல்லை; <b>Spotify Premium</b> மட்டுமே முழுமையானது.</p>
+      <p class="note">⚠️ <b>gabo-receiver-service</b>-ஐ block செய்யக் கூடாது — அது album queue-ஐ இயக்கும். மேலே உள்ள rules மட்டும் பயன்படுத்தவும்.</p>
     </section>
 
     <section class="tip">
       <div class="tip-mark" aria-hidden="true">ℹ️</div>
       <div>
-        <b>எப்படி வேலை செய்கிறது?</b>
-        <p>Brave Shields custom filter rules Spotify-இன் <code>ad-logic</code> endpoints-ஐ block செய்யும். அதனால் player ads-ஐ load செய்யாது, music play ஆகும். Spotify எப்போதாவது endpoints-ஐ மாற்றினால் filter rules update தேவைப்படலாம்.</p>
+        <b>ஏன் Album-இல் வேறு பாடல் வந்தது?</b>
+        <p>1) <code>gabo-receiver-service</code> block ஆனதால் queue அறுந்தது.<br>
+        2) Shuffle / Smart Shuffle / Autoplay ON-இல் இருந்தது.<br>
+        3) Album page-க்கு பதிலாக single track / radio context திறந்தது.</p>
       </div>
     </section>
 
