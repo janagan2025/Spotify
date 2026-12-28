@@ -1,6 +1,51 @@
+! Title: Spotify Ads Blocklist — Queue Safe
+! Description: Blocks Spotify ad endpoints while preserving album queue and music playback.
+! Version: 2.0
+! Last modified: 2026-12-28
+! Expires: 7 days
+! Homepage: https://github.com/nagan2025/spotify-lite
+! License: MIT
+
+! ============================================================
+! 1. AD LOGIC — skip audio ads
+! ============================================================
 ||spclient.wg.spotify.com/ad-logic/$xhr
 ||spclient.wg.spotify.com/ad-logic/start$xhr
 ||spclient.wg.spotify.com/ad-logic/stop$xhr
+||spclient.wg.spotify.com/ad-logic/v2/$xhr
+
+! ============================================================
+! 2. AD DELIVERY
+! ============================================================
 ||spclient.wg.spotify.com/ads/$xhr
-||spclient.wg.spotify.com/gabo-receiver-service/$xhr
-||adeventtracker.spotify.com/$xhr
+||spclient.wg.spotify.com/ads/v2/$xhr
+||spclient.wg.spotify.com/adservice/$xhr
+
+! ============================================================
+! 3. AD EVENT TRACKING
+! ============================================================
+||adeventtracker.spotify.com^$xhr
+||adeventtracker.spotify.com^
+
+! ============================================================
+! 4. GOOGLE AD NETWORKS (inside Spotify Web Player)
+! ============================================================
+||pubads.g.doubleclick.net^
+||securepubads.g.doubleclick.net^
+||googleads.g.doubleclick.net^
+||googlesyndication.com^
+||googleadservices.com^
+
+! ============================================================
+! 5. TRACKING / ANALYTICS
+! ============================================================
+||spclient.wg.spotify.com/event-service/$xhr
+
+! ============================================================
+! DO NOT BLOCK — breaks playback or album queue
+! ============================================================
+! ||spclient.wg.spotify.com/gabo-receiver-service/   -> breaks sequential album queue
+! ||*.scdn.co/audio                                  -> music stream
+! ||audio-ak-spotify-com.akamaized.net               -> music stream
+! ||*.spotifycdn.com                                 -> images / audio
+! ||i.scdn.co                                        -> album art
